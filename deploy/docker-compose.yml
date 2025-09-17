@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  consulta-cep-api:
+    image: "maroks/consulta-cep-api:latest"
+    ports:
+      - "8080:8080"
+    restart: always
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://localhost:8080/health', timeout=3); sys.exit(0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
